@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Task</title>
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: #2e7d32;
+        }
+        h1 { color: #1b5e20; }
+        form {
+            margin-bottom: 20px;
+        }
+        input, select {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #81c784;
+        }
+        button {
+            background-color: #66bb6a;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #388e3c; }
+        .columns {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+        .col {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        li { list-style: none; margin: 5px 0; }
+        .done { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+    <h1>Add Your Tasks</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter task" required>
+        <select name="category">
+            <option value="work">Work</option>
+            <option value="study">Study</option>
+        </select>
+        <button type="submit">Add</button>
+    </form>
+
+    <div class="columns">
+        <div class="col">
+            <h3>Work</h3>
+            <ul>
+                {% for task in tasks %}
+                    {% if task.category == "work" %}
+                        <li class="{% if task.completed %}done{% endif %}">
+                            {{ task.title }}
+                            {% if not task.completed %}
+                                <a href="{% url 'complete_task' task.id %}">✅</a>
+                            {% endif %}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="col">
+            <h3>Study</h3>
+            <ul>
+                {% for task in tasks %}
+                    {% if task.category == "study" %}
+                        <li class="{% if task.completed %}done{% endif %}">
+                            {{ task.title }}
+                            {% if not task.completed %}
+                                <a href="{% url 'complete_task' task.id %}">✅</a>
+                            {% endif %}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <br>
+    <a href="{% url 'calendar' %}">📅 View Calendar</a> |
+    <a href="{% url 'timer' %}">⏱ Study Timer</a>
+</body>
+</html>

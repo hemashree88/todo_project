@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <style>
+        body {
+            background-color: #ffcce6;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: #ff4081;
+            padding-top: 150px;
+        }
+        h1 {
+            font-size: 60px;
+        }
+        h3 {
+            margin-top: 10px;
+            color: #d81b60;
+        }
+        a {
+            background-color: white;
+            color: #ff4081;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        a:hover {
+            background-color: #ff80ab;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome</h1>
+    <h3>Ready to create your task?</h3>
+    <a href="{% url 'add_task' %}">Get Started</a>
+</body>
+</html>
